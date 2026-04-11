@@ -1,0 +1,391 @@
+{% extends 'base.html' %}
+{% block title %}Accueil • ThermoNova{% endblock %}
+{% block extra_styles %}
+<style>
+    .page {
+        display: grid;
+        gap: 22px;
+    }
+
+    .intro {
+        display: grid;
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 22px;
+    }
+
+    .section { padding: 30px; }
+
+    .intro-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .ribbon {
+        display: inline-flex;
+        width: fit-content;
+        padding: 9px 14px;
+        border-radius: 999px;
+        background: rgba(210, 154, 106, 0.14);
+        border: 1px solid rgba(210, 154, 106, 0.16);
+        color: #ffd8b2;
+        font-size: .8rem;
+        font-weight: 800;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+    }
+
+    .intro-title {
+        margin: 0;
+        font-size: clamp(2.1rem, 5vw, 3.4rem);
+        line-height: 1.02;
+    }
+
+    .intro-text {
+        margin: 0;
+        max-width: 58ch;
+        color: var(--muted);
+        line-height: 1.72;
+    }
+
+    .highlight {
+        padding: 20px 22px;
+        border-radius: 24px;
+        background: linear-gradient(135deg, rgba(140, 66, 95, 0.28), rgba(210, 154, 106, 0.18));
+        border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .highlight strong {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 1.06rem;
+        letter-spacing: .04em;
+    }
+
+    .highlight span {
+        color: #f4dfd2;
+        line-height: 1.65;
+    }
+
+    .info-stack {
+        display: grid;
+        gap: 14px;
+    }
+
+    .profile-card,
+    .mini-card,
+    .form-card,
+    .metric-card,
+    .data-card,
+    .equation-card,
+    .empty-card {
+        padding: 18px;
+        border-radius: 22px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .eyebrow {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--muted);
+        font-size: .8rem;
+        text-transform: uppercase;
+        letter-spacing: .08em;
+    }
+
+    .profile-card strong,
+    .mini-card strong { font-size: 1rem; }
+
+    .workspace {
+        display: grid;
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 22px;
+    }
+
+    .panel-title {
+        margin: 0 0 8px;
+        font-size: 1.34rem;
+    }
+
+    .panel-text {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.65;
+    }
+
+    .form-layout {
+        display: grid;
+        gap: 16px;
+        margin-top: 18px;
+    }
+
+    .form-card label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .form-card input {
+        width: 100%;
+        padding: 14px 15px;
+        border-radius: 15px;
+        border: 1px solid rgba(255,255,255,0.07);
+        background: rgba(22, 17, 21, 0.98);
+        color: var(--text);
+    }
+
+    .form-card input:focus {
+        outline: none;
+        border-color: rgba(210, 154, 106, 0.55);
+        box-shadow: 0 0 0 4px rgba(210, 154, 106, 0.12);
+    }
+
+    .form-card small {
+        display: block;
+        margin-top: 8px;
+        color: var(--muted);
+    }
+
+    .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+    }
+
+    .actions .btn { min-width: 170px; }
+
+    .metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 18px;
+    }
+
+    .metric-card span {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--muted);
+        font-size: .78rem;
+        text-transform: uppercase;
+        letter-spacing: .08em;
+    }
+
+    .metric-card strong {
+        display: block;
+        font-size: 1.34rem;
+        margin-bottom: 4px;
+    }
+
+    .data-grid,
+    .equation-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 14px;
+    }
+
+    .data-card h3,
+    .equation-card h3 {
+        margin: 0 0 10px;
+        font-size: 1rem;
+    }
+
+    .line {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 0;
+        border-bottom: 1px dashed rgba(255,255,255,0.08);
+    }
+
+    .line:last-child { border-bottom: 0; }
+    .line span { color: var(--muted); }
+
+    .equation {
+        margin-top: 10px;
+        padding: 12px 14px;
+        border-radius: 16px;
+        background: rgba(18, 14, 17, 0.82);
+        border: 1px solid rgba(255,255,255,0.05);
+        font-family: "Consolas", "Courier New", monospace;
+        line-height: 1.7;
+        color: #ffe6cf;
+    }
+
+    .empty-card {
+        min-height: 320px;
+        display: grid;
+        place-items: center;
+        text-align: center;
+    }
+
+    .empty-card strong {
+        display: block;
+        margin-bottom: 8px;
+        color: #ffd8b2;
+        font-size: 1.04rem;
+        letter-spacing: .04em;
+    }
+
+    .bottom-note {
+        margin-top: 16px;
+        text-align: center;
+        color: var(--muted);
+        font-size: .92rem;
+    }
+
+    @media (max-width: 1020px) {
+        .intro, .workspace { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+        .section, .profile-card, .mini-card, .form-card, .metric-card, .data-card, .equation-card, .empty-card { padding: 18px; }
+        .metrics, .data-grid, .equation-grid { grid-template-columns: 1fr; }
+        .actions { flex-direction: column; }
+        .actions .btn { width: 100%; }
+        .line { flex-direction: column; gap: 4px; }
+    }
+</style>
+{% endblock %}
+{% block content %}
+<div class="page">
+    <section class="intro">
+        <div class="panel section intro-copy">
+            <span class="ribbon">Interface de calcul</span>
+            <h1 class="intro-title">Résultats clairs et équations visibles.</h1>
+            <p class="intro-text">ThermoNova permet d’entrer la composition liquide et la température, puis d’afficher directement les valeurs calculées ainsi que les relations utilisées dans le site.</p>
+            <div class="highlight">
+                <strong>RESULTATS DIRECTS</strong>
+                <span>Pression de bulle, fractions vapeur et affichage des équations principales sur la même page.</span>
+            </div>
+        </div>
+
+        <aside class="panel section">
+            <div class="info-stack">
+                <div class="profile-card">
+                    <span class="eyebrow">Utilisateur</span>
+                    <strong>{{ current_user.full_name }}</strong>
+                </div>
+                <div class="mini-card">
+                    <span class="eyebrow">Email</span>
+                    <strong>{{ current_user.email }}</strong>
+                </div>
+                <div class="mini-card">
+                    <span class="eyebrow">Base de calcul</span>
+                    <div class="panel-text">Loi de Raoult, équation d’Antoine et conversion température °C → K.</div>
+                </div>
+            </div>
+        </aside>
+    </section>
+
+    <section class="workspace">
+        <div class="panel section">
+            <h2 class="panel-title">Paramètres</h2>
+            <p class="panel-text">Renseignez la fraction molaire liquide et la température pour générer le calcul.</p>
+
+            <form method="POST">
+                <div class="form-layout">
+                    <div class="form-card">
+                        <label for="x1">Fraction molaire liquide x₁</label>
+                        <input type="number" step="any" min="0" max="1" id="x1" name="x1" value="{{ form_data.x1 }}" placeholder="0.40" required>
+                        <small>x₂ est calculé automatiquement avec x₂ = 1 − x₁.</small>
+                    </div>
+
+                    <div class="form-card">
+                        <label for="temperature">Température (°C)</label>
+                        <input type="number" step="any" id="temperature" name="temperature" value="{{ form_data.temperature }}" placeholder="80" required>
+                        <small>La température utilisée dans l’équation d’Antoine est exprimée en Kelvin.</small>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn btn-primary">Lancer le calcul</button>
+                    <a class="btn btn-secondary" href="{{ url_for('index') }}">Réinitialiser</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="panel section">
+            <h2 class="panel-title">Résultats</h2>
+            <p class="panel-text">Les valeurs clés sont regroupées ici pour une lecture immédiate.</p>
+
+            {% if result %}
+                <div class="metrics">
+                    <div class="metric-card">
+                        <span>Température</span>
+                        <strong>{{ result.temperature_c }} °C</strong>
+                        <div>{{ result.temperature_k }} K</div>
+                    </div>
+                    <div class="metric-card">
+                        <span>Pression de bulle</span>
+                        <strong>{{ result.p_bulle }} kPa</strong>
+                        <div>Valeur calculée</div>
+                    </div>
+                    <div class="metric-card">
+                        <span>Fraction vapeur y₁</span>
+                        <strong>{{ result.y1 }}</strong>
+                        <div>Benzène</div>
+                    </div>
+                    <div class="metric-card">
+                        <span>Fraction vapeur y₂</span>
+                        <strong>{{ result.y2 }}</strong>
+                        <div>Toluène</div>
+                    </div>
+                </div>
+
+                <div class="data-grid">
+                    <div class="data-card">
+                        <h3>Composition</h3>
+                        <div class="line"><span>x₁</span><strong>{{ result.x1 }}</strong></div>
+                        <div class="line"><span>x₂</span><strong>{{ result.x2 }}</strong></div>
+                        <div class="line"><span>Σ y</span><strong>{{ result.sum_y }}</strong></div>
+                        <div class="line"><span>α₁₂</span><strong>{{ result.alpha_12 }}</strong></div>
+                    </div>
+                    <div class="data-card">
+                        <h3>Données de vapeur</h3>
+                        <div class="line"><span>Benzène</span><strong>{{ result.psat_benzene }} kPa</strong></div>
+                        <div class="line"><span>Toluène</span><strong>{{ result.psat_toluene }} kPa</strong></div>
+                        <div class="line"><span>Plage benzène</span><strong>{{ result.benzene_range }}</strong></div>
+                        <div class="line"><span>Plage toluène</span><strong>{{ result.toluene_range }}</strong></div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="empty-card">
+                    <div>
+                        <strong>RESULTATS DIRECTS</strong>
+                        <div class="panel-text">Lancez un calcul pour afficher les valeurs principales dans cette zone.</div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="panel section">
+        <h2 class="panel-title">Équations utilisées</h2>
+        <p class="panel-text">Les relations ci-dessous sont celles utilisées dans le site pour le calcul du système benzène / toluène.</p>
+
+        <div class="equation-grid">
+            <div class="equation-card">
+                <h3>Conversion de température</h3>
+                <div class="equation">T(K) = T(°C) + 273.15</div>
+            </div>
+            <div class="equation-card">
+                <h3>Équation d’Antoine</h3>
+                <div class="equation">P_sat(bar) = 10^(A - B / (T + C))</div>
+                <div class="equation">P_sat(kPa) = P_sat(bar) × 100</div>
+            </div>
+            <div class="equation-card">
+                <h3>Loi de Raoult</h3>
+                <div class="equation">P_bulle = x₁·P_sat,1 + x₂·P_sat,2</div>
+            </div>
+            <div class="equation-card">
+                <h3>Composition vapeur</h3>
+                <div class="equation">y₁ = (x₁·P_sat,1) / P_bulle</div>
+                <div class="equation">y₂ = (x₂·P_sat,2) / P_bulle</div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
